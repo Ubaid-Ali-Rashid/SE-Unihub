@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}UniHub - Home{% endblock %}
+{% block content %}
+  <section class="hero">
+    <h1>Welcome to UniHub</h1>
+    <p>Everything a fresher needs: departments, rules, deadlines and more.</p>
+    <input class="search-bar" type="search" placeholder="Search departments, rules, deadlines...">
+  </section>
+
+  <section class="card card-deadline">
+    <span class="badge badge-warning">Deadline</span>
+    <h3>Fee submission</h3>
+    <p class="muted">Sample deadline card (amber).</p>
+  </section>
+  <br>
+  <section class="card card-success">
+    <span class="badge badge-success">Done</span>
+    <h3>Admission confirmed</h3>
+    <p class="muted">Sample success card (mint).</p>
+  </section>
+  <br>
+  {% if not user.is_authenticated %}<a class="btn" href="{% url 'signup' %}">Get started</a>{% endif %}
+  <a class="btn btn-soft" href="#">Learn more</a>
+{% endblock %}

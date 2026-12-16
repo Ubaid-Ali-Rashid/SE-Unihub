@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}UniHub - Freshers Q&A{% endblock %}
+{% block content %}
+  <div class="section-header">
+    <h1>Freshers Q&amp;A</h1>
+    <p class="muted">Ask questions and read staff-verified answers from seniors and faculty.</p>
+  </div>
+
+  {% if user.is_authenticated %}
+    <form method="post" class="card" style="margin-bottom: 1.5rem;">
+      {% csrf_token %}
+      <h3 style="margin-bottom: 0.6rem;">Ask a Question</h3>
+      {% for field in form %}
+        <div class="field">
+          {{ field.label_tag }}
+          {{ field }}
+          {% for err in field.errors %}<small class="field-error">{{ err }}</small>{% endfor %}
+        </div>
+      {% endfor %}
+      <button type="submit" class="btn">Post Question</button>
+    </form>
+  {% else %}
+    <div class="card" style="margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem;">
+      <span>Have a question about campus life or admissions?</span>
+      <a href="{% url 'login' %}?next={% url 'qa_list' %}" class="btn btn-small">Log in to Ask</a>
+    </div>
+  {% endif %}
+
+  <div class="stack-list">
+    {% for q in questions %}
+      <article class="card">
+        <div class="card-meta">
+          <span class="muted">Asked by <strong>{{ q.user }}</strong> &middot; {{ q.created_at|timesince }} ago</span>
+          <span class="badge {% if q.approved_count > 0 %}badge-success{% else %}badge-warning{% endif %}">
+            {{ q.approved_count }} Approved Answer{{ q.approved_count|pluralize }}
+          </span>
+        </div>
+        <h3 style="margin: 0.5rem 0;">
+          <a href="{% url 'qa_detail' q.pk %}" style="text-decoration: none;">{{ q.title }}</a>
+        </h3>
+        <a href="{% url 'qa_detail' q.pk %}" class="btn btn-soft btn-small">View Discussion</a>
+      </article>
+    {% empty %}
+      <div class="card">
+        <p class="muted" style="margin: 0;">No questions asked yet. Be the first to ask!</p>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}

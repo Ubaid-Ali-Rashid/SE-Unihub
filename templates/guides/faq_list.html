@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}UniHub - Frequently Asked Questions{% endblock %}
+{% block content %}
+  <div class="section-header">
+    <h1>Frequently Asked Questions</h1>
+    <p class="muted">Quick official answers to common fresher questions.</p>
+  </div>
+
+  <div class="pill-bar" style="margin-bottom: 1.2rem;">
+    <a href="{% url 'faq_list' %}" class="btn btn-small {% if selected_category %}btn-soft{% endif %}">All</a>
+    {% for cat in categories %}
+      <a href="?category={{ cat.id }}" class="btn btn-small {% if selected_category != cat.id|stringformat:'s' %}btn-soft{% endif %}">
+        {{ cat.name }}
+      </a>
+    {% endfor %}
+  </div>
+
+  <div class="stack-list">
+    {% for faq in faqs %}
+      <details class="card faq-item" {% if forloop.first %}open{% endif %}>
+        <summary class="faq-question">
+          <span>{{ faq.question }}</span>
+          <span class="badge badge-primary">{{ faq.category.name }}</span>
+        </summary>
+        <div class="faq-answer">
+          <p>{{ faq.answer|linebreaksbr }}</p>
+          <small class="muted">Last verified: {{ faq.last_updated|date:"d M Y" }}</small>
+        </div>
+      </details>
+    {% empty %}
+      <div class="card">
+        <p class="muted" style="margin: 0;">No FAQs published yet. Add FAQs in the admin panel.</p>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}UniHub - Societies & Events{% endblock %}
+{% block content %}
+  <div class="section-header">
+    <h1>Societies &amp; Campus Events</h1>
+    <p class="muted">Explore student clubs, how to join, and upcoming campus activities.</p>
+  </div>
+
+  <h2>Upcoming Events</h2>
+  <div class="grid-2" style="margin-bottom: 2rem;">
+    {% for event in upcoming_events %}
+      <article class="card">
+        <div class="card-meta">
+          <span class="badge badge-primary">{{ event.society.name }}</span>
+          <span class="badge badge-warning">{{ event.starts_at|date:"d M Y · h:i A" }}</span>
+        </div>
+        <h3 style="margin: 0.6rem 0 0.3rem;">{{ event.title }}</h3>
+        <p class="muted" style="margin: 0;">
+          Venue: {% if event.location %}{{ event.location.name }}{% if event.location.floor %} ({{ event.location.floor }}){% endif %}{% else %}TBA{% endif %}
+        </p>
+      </article>
+    {% empty %}
+      <div class="card">
+        <p class="muted" style="margin: 0;">No upcoming society events scheduled.</p>
+      </div>
+    {% endfor %}
+  </div>
+
+  <h2>Student Societies</h2>
+  <div class="grid-2">
+    {% for society in societies %}
+      <article class="card">
+        <h3>{{ society.name }}</h3>
+        {% if society.how_to_join %}
+          <p>{{ society.how_to_join|linebreaksbr }}</p>
+        {% endif %}
+        {% if society.contact %}
+          <p class="muted" style="margin-bottom: 0;"><strong>Contact:</strong> {{ society.contact }}</p>
+        {% endif %}
+      </article>
+    {% empty %}
+      <div class="card">
+        <p class="muted" style="margin: 0;">No societies added yet.</p>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}
