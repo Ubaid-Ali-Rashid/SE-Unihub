@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Sign up - UniHub{% endblock %}
+{% block content %}
+<section class="card auth-card">
+  <h1>Create your account</h1>
+  <p class="muted">Join UniHub to save bookmarks, tick checklists and ask questions.</p>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include "accounts/_form.html" %}
+    <button class="btn btn-block" type="submit">Sign up</button>
+  </form>
+  <p class="auth-links">Already registered? <a href="{% url 'login' %}">Log in</a></p>
+</section>
+{% endblock %}

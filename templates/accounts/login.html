@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Log in - UniHub{% endblock %}
+{% block content %}
+<section class="card auth-card">
+  <h1>Log in</h1>
+  <p class="muted">Choose your account type and enter your credentials.</p>
+  <form method="post" novalidate>
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+      <div class="form-error">{{ form.non_field_errors }}</div>
+    {% endif %}
+
+    <div class="field">
+      <label>Log in as</label>
+      <div class="role-toggle">
+        {% for radio in form.login_as %}
+          <label class="role-option">
+            {{ radio.tag }}
+            <span>{{ radio.choice_label }}</span>
+          </label>
+        {% endfor %}
+      </div>
+      {% for e in form.login_as.errors %}<small class="field-error">{{ e }}</small>{% endfor %}
+    </div>
+
+    <div class="field">
+      <label for="{{ form.username.id_for_label }}">{{ form.username.label }}</label>
+      {{ form.username }}
+      {% for e in form.username.errors %}<small class="field-error">{{ e }}</small>{% endfor %}
+    </div>
+
+    <div class="field">
+      <label for="{{ form.password.id_for_label }}">{{ form.password.label }}</label>
+      {{ form.password }}
+      {% for e in form.password.errors %}<small class="field-error">{{ e }}</small>{% endfor %}
+    </div>
+
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="btn btn-block" type="submit">Log in</button>
+  </form>
+  <p class="auth-links">
+    <a href="{% url 'password_reset' %}">Forgot your password?</a><br>
+    New student? <a href="{% url 'signup' %}">Create an account</a>
+  </p>
+</section>
+{% endblock %}
